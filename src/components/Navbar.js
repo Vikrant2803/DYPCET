@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { AppBar, Toolbar, Typography, Button, Menu, MenuItem, IconButton, Box, Link, Tabs, Tab } from "@mui/material";
 import { Menu as MenuIcon } from "@mui/icons-material";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 
 function Navbar() {
   const [anchorEl, setAnchorEl] = useState(null);
-  const [tabValue, setTabValue] = useState(0);
   const open = Boolean(anchorEl);
+  const location = useLocation();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -15,16 +16,15 @@ function Navbar() {
     setAnchorEl(null);
   };
 
-  const handleMenuItemClick = (section) => {
+  const handleMenuItemClick = (path) => {
     handleClose();
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    // Navigation is handled by Link, no need for scrollIntoView
   };
 
-  const handleTabChange = (event, newValue) => {
-    setTabValue(newValue);
+  const getCurrentTabIndex = () => {
+    const currentPath = location.pathname;
+    const tabIndex = navTabs.findIndex(tab => tab.path === currentPath);
+    return tabIndex >= 0 ? tabIndex : 0;
   };
 
   // Top bar links
@@ -42,20 +42,15 @@ function Navbar() {
     "CONTACT US"
   ];
 
-  // Bottom nav tabs
+  // Bottom nav tabs with routes
   const navTabs = [
-    "Home",
-    "About Us",
-    "Academics",
-    "Exam Cell",
-    "Research",
-    "Department",
-    "Admission",
-    "Campus Life",
-    "Facilities",
-    "Placement",
-    "e-office",
-    "Career"
+    { label: "Home", path: "/" },
+    { label: "About Us", path: "/about" },
+    { label: "Academics", path: "/courses" },
+    { label: "Gallery", path: "/gallery" },
+    { label: "Events", path: "/events" },
+    { label: "Faculty", path: "/faculty" },
+    { label: "Contact", path: "/contact" },
   ];
 
   return (
@@ -126,8 +121,7 @@ function Navbar() {
       <AppBar position="sticky" color="primary" sx={{ backgroundColor: "#0d3b73" }}>
         <Toolbar variant="dense" sx={{ minHeight: 48, px: 2 }}>
           <Tabs
-            value={tabValue}
-            onChange={handleTabChange}
+            value={getCurrentTabIndex()}
             textColor="inherit"
             indicatorColor="secondary"
             variant="scrollable"
@@ -136,7 +130,7 @@ function Navbar() {
             sx={{ flexGrow: 1 }}
           >
             {navTabs.map((tab, index) => (
-              <Tab key={index} label={tab} />
+              <Tab key={index} label={tab.label} component={Link} to={tab.path} />
             ))}
           </Tabs>
           <IconButton
@@ -159,8 +153,8 @@ function Navbar() {
             }}
           >
             {navTabs.map((tab, index) => (
-              <MenuItem key={index} onClick={() => handleMenuItemClick(tab.toLowerCase().replace(/\s+/g, ''))}>
-                {tab}
+              <MenuItem key={index} component={Link} to={tab.path} onClick={handleClose}>
+                {tab.label}
               </MenuItem>
             ))}
           </Menu>
