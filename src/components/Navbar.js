@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AppBar, Toolbar, Typography, Button, Menu, MenuItem, IconButton, Box, Link, Tabs, Tab } from "@mui/material";
+import { AppBar, Toolbar, Typography, Menu, MenuItem, IconButton, Box, Link, Tabs, Tab } from "@mui/material";
 import { Menu as MenuIcon } from "@mui/icons-material";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 
@@ -16,10 +16,7 @@ function Navbar() {
     setAnchorEl(null);
   };
 
-  const handleMenuItemClick = (path) => {
-    handleClose();
-    // Navigation is handled by Link, no need for scrollIntoView
-  };
+
 
   const getCurrentTabIndex = () => {
     const currentPath = location.pathname;
@@ -130,7 +127,7 @@ function Navbar() {
             sx={{ flexGrow: 1 }}
           >
             {navTabs.map((tab, index) => (
-              <Tab key={index} label={tab.label} component={Link} to={tab.path} />
+              <Tab key={index} label={tab.label} component={RouterLink} to={tab.path} />
             ))}
           </Tabs>
           <IconButton
@@ -153,7 +150,7 @@ function Navbar() {
             }}
           >
             {navTabs.map((tab, index) => (
-              <MenuItem key={index} component={Link} to={tab.path} onClick={handleClose}>
+              <MenuItem key={index} component={RouterLink} to={tab.path} onClick={handleClose}>
                 {tab.label}
               </MenuItem>
             ))}
